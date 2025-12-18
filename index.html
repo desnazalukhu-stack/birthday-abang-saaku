@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Abang Sa'a! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 700px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title {
+            font-size: 3em;
+            color: #ff6b6b;
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .age {
+            font-size: 4em;
+            color: #4ecdc4;
+            font-weight: bold;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .content {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #333;
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        .greeting {
+            font-size: 1.3em;
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .final-greeting {
+            font-size: 1.5em;
+            color: #ff6b6b;
+            font-weight: bold;
+            text-align: center;
+            margin: 30px 0 20px 0;
+            animation: colorChange 3s infinite;
+        }
+
+        @keyframes colorChange {
+            0%, 100% {
+                color: #ff6b6b;
+            }
+            33% {
+                color: #4ecdc4;
+            }
+            66% {
+                color: #ffe66d;
+            }
+        }
+
+        .blessing {
+            font-size: 1.3em;
+            color: #667eea;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .balloon {
+            position: absolute;
+            font-size: 3em;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        .balloon1 {
+            top: 20px;
+            left: 20px;
+            animation-delay: 0s;
+        }
+
+        .balloon2 {
+            top: 30px;
+            right: 30px;
+            animation-delay: 0.5s;
+        }
+
+        .balloon3 {
+            bottom: 40px;
+            left: 40px;
+            animation-delay: 1s;
+        }
+
+        .balloon4 {
+            bottom: 30px;
+            right: 20px;
+            animation-delay: 1.5s;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ff6b6b;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .star {
+            color: #ffe66d;
+            font-size: 2em;
+            display: inline-block;
+            animation: twinkle 1.5s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(0.8);
+            }
+        }
+
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: musicPulse 2s infinite;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.6);
+        }
+
+        .music-btn:active {
+            transform: scale(0.95);
+        }
+
+        .music-btn.playing {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            animation: musicPulse 0.5s infinite;
+        }
+
+        @keyframes musicPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="balloon balloon1">🎈</div>
+    <div class="balloon balloon2">🎈</div>
+    <div class="balloon balloon3">🎈</div>
+    <div class="balloon balloon4">🎈</div>
+
+    <!-- Music Button -->
+    <button id="musicBtn" class="music-btn">
+        🎵 PUTAR MUSIK 🎵
+    </button>
+
+    <div class="card">
+        <div class="header">
+            <div class="title">🎂 HAPPY BIRTHDAY 🎂</div>
+            <div class="age">22 TAHUN</div>
+            <div style="font-size: 1.5em; color: #4ecdc4; font-weight: bold;">19 Desember 2025</div>
+        </div>
+
+        <div class="content">
+            <div class="greeting">Hai abang kuuu!!!!!</div>
+            
+            <p>Hari ini, tepat pada tanggal <strong>19 Desember 2025</strong> abang berusia <strong>22 tahun</strong>. Uhuyy udah bertambah usiaaaaaa. Waw, terimakasih sudah kuat dan hebat melewati semua pergumulan yang abang alami.</p>
+            
+            <p>Terimakasih juga sudah menjadi abang yang patut dijadikan contoh untuk adik adiknya, ya meskipun kadang superduper pemarah sampai adeknya ga mood lagi. 😅</p>
+            
+            <p>Sekali lagi kami ucapkan <strong>selamat ulang tahun abang sa'a</strong>, semoga panjang umur, sehat selalu, selalu menjadi berkat untuk sekitarnya, diruangi galau nya (kata mama 🤭), selalu sayang sama keluarga, apalagi yaa 🤔, oke segitu dulu dehh.</p>
+        </div>
+
+        <div class="final-greeting">
+            <span class="star">✨</span>
+            HAPPY BIRTHDAY ABANG SA'A KAMIIIII
+            <span class="star">✨</span>
+            <br>
+            🥳🥳🥳🥳🥳🥳🥳🥳🥳🥳🥳🥳🥳
+        </div>
+
+        <div class="blessing">
+            😇 TUHAN YESUS MEMBERKATI 😇
+        </div>
+    </div>
+
+    <script>
+        // Create falling confetti
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#a8e6cf', '#ffd93d'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 5 + 's';
+                confetti.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                document.body.appendChild(confetti);
+            }
+        }
+
+        createConfetti();
+
+        // Music functionality
+        let audioContext;
+        let isPlaying = false;
+        let currentSource;
+
+        const musicBtn = document.getElementById('musicBtn');
+
+        // Happy Birthday melody notes
+        const notes = [
+            { freq: 264, duration: 0.4 }, // C
+            { freq: 264, duration: 0.4 }, // C
+            { freq: 297, duration: 0.8 }, // D
+            { freq: 264, duration: 0.8 }, // C
+            { freq: 352, duration: 0.8 }, // F
+            { freq: 330, duration: 1.6 }, // E
+            
+            { freq: 264, duration: 0.4 }, // C
+            { freq: 264, duration: 0.4 }, // C
+            { freq: 297, duration: 0.8 }, // D
+            { freq: 264, duration: 0.8 }, // C
+            { freq: 396, duration: 0.8 }, // G
+            { freq: 352, duration: 1.6 }, // F
+            
+            { freq: 264, duration: 0.4 }, // C
+            { freq: 264, duration: 0.4 }, // C
+            { freq: 528, duration: 0.8 }, // C5
+            { freq: 440, duration: 0.8 }, // A
+            { freq: 352, duration: 0.8 }, // F
+            { freq: 330, duration: 0.8 }, // E
+            { freq: 297, duration: 0.8 }, // D
+            
+            { freq: 466, duration: 0.4 }, // Bb
+            { freq: 466, duration: 0.4 }, // Bb
+            { freq: 440, duration: 0.8 }, // A
+            { freq: 352, duration: 0.8 }, // F
+            { freq: 396, duration: 0.8 }, // G
+            { freq: 352, duration: 1.6 }  // F
+        ];
+
+        function playNote(freq, duration, startTime) {
+            if (!audioContext) return;
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = freq;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, startTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, startTime + duration);
+            
+            oscillator.start(startTime);
+            oscillator.stop(startTime + duration);
+            
+            return oscillator;
+        }
+
+        function playMelody() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            
+            let currentTime = audioContext.currentTime;
+            
+            notes.forEach(note => {
+                playNote(note.freq, note.duration, currentTime);
+                currentTime += note.duration;
+            });
+            
+            // Stop playing after melody ends
+            setTimeout(() => {
+                isPlaying = false;
+                musicBtn.classList.remove('playing');
+                musicBtn.textContent = '🎵 PUTAR MUSIK 🎵';
+            }, currentTime * 1000);
+        }
+
+        musicBtn.addEventListener('click', () => {
+            if (!isPlaying) {
+                isPlaying = true;
+                musicBtn.classList.add('playing');
+                musicBtn.textContent = '🎶 MUSIK PLAYING... 🎶';
+                playMelody();
+            }
+        });
+    </script>
+</body>
+</html>
+
+/* ===== MOBILE OPTIMIZATION ===== */
+@media (max-width: 480px) {
+
+    body {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 25px 20px;
+        border-radius: 20px;
+    }
+
+    .title {
+        font-size: 2em;
+    }
+
+    .age {
+        font-size: 2.8em;
+    }
+
+    .header div:last-child {
+        font-size: 1.1em !important;
+    }
+
+    .content {
+        font-size: 1em;
+        line-height: 1.7;
+        text-align: justify;
+    }
+
+    .greeting {
+        font-size: 1.1em;
+        text-align: center;
+    }
+
+    .final-greeting {
+        font-size: 1.2em;
+        line-height: 1.5;
+    }
+
+    .blessing {
+        font-size: 1.1em;
+    }
+
+    .balloon {
+        font-size: 2em;
+    }
+
+    .music-btn {
+        top: auto;
+        bottom: 20px;
+        right: 50%;
+        transform: translateX(50%);
+        padding: 14px 22px;
+        font-size: 1em;
+    }
+}
+function createConfetti() {
+    const isMobile = window.innerWidth < 480;
+    const amount = isMobile ? 25 : 50;
+
+    const colors = ['#ff6b6b', '#4ecdc4', '#ffe66d', '#a8e6cf', '#ffd93d'];
+
+    for (let i = 0; i < amount; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = Math.random() * 5 + 's';
+        confetti.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        document.body.appendChild(confetti);
+    }
+}
+document.body.addEventListener('touchstart', () => {
+    if (!audioContext) {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+}, { once: true });
+musicBtn.textContent = '🎶 MUSIK ON 🎶';
